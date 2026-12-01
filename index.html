@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 Checks That Stop Your AI Sales Agent Embarrassing You | Strategy Sprints</title>
+<meta name="description" content="A 10-minute hands-on lab: the 3 checks that keep your AI sales agent from embarrassing you in front of a buyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#fff;--soft:#f3f3f3;--line:#d9d9d9;--y:#f1c232}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:'Fira Sans',sans-serif;font-weight:900;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,58px)} h2{font-size:clamp(26px,4vw,36px)} h3{font-size:20px}
+.mark{background:linear-gradient(transparent 55%,var(--y) 55%)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:64px 0 48px}
+header p{color:#ddd;font-size:19px;max-width:640px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#bbb;margin-bottom:14px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.lab{background:var(--soft);border-radius:14px;padding:22px;margin-top:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button{font:500 16px Rubik,sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;cursor:pointer}
+button.on,button:hover{background:var(--ink);color:#fff}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:500}
+.sw{width:52px;height:30px;border-radius:30px;background:#bbb;position:relative;cursor:pointer;border:none;padding:0}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--ink)} .sw.on::after{left:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.card b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666;margin-bottom:6px}
+.big{font:900 26px 'Fira Sans',sans-serif}
+.log{font-size:15px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:110px}
+.log div{padding:3px 0;border-bottom:1px dashed #eee}
+.inbox{display:flex;gap:8px;flex-wrap:wrap;min-height:44px}
+.mail{background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:14px}
+.mail.dup{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.note{font-size:15px;color:#444}
+input[type=range]{width:100%;accent-color:#111}
+.move{background:var(--ink);color:#fff;border-radius:14px;padding:26px}
+.move h2{color:#fff}
+.cta a{display:inline-block;margin:8px 10px 0 0;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .p{background:var(--y);color:var(--ink)} .cta .s{border:2px solid #fff;color:#fff}
+footer{padding:36px 0 60px;font-size:14px;color:#555}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Strategy Sprints · Sprint Club Lab · 10 minutes</div>
+<h1>3 checks that stop your AI agent <span class="mark" style="color:#111">embarrassing you</span> in front of a buyer</h1>
+<p>Get your evenings back: let AI write and send your follow-ups. Then picture the one night it sends the same email twice to a buyer who was about to sign 🐬 Three small simulations, ten minutes, and your agent keeps you in control of every sales conversation.</p>
+</div></header>
+
+<main class="wrap">
+
+<section id="lab1">
+<div class="kicker">Check 1</div>
+<h2>"Done" is not the same as "sent"</h2>
+<p>Your agent drafts a follow-up to a buyer who went quiet after the proposal. Flip the switch. Who is allowed to press send: the agent, or nobody yet?</p>
+<div class="lab">
+<div class="row toggle"><button class="sw on" id="perm" aria-label="Agent may send"></button><span id="permtxt">Agent may send</span></div>
+<div class="row"><button id="run1">Run the agent</button></div>
+<div class="grid">
+<div class="card"><b>What the agent says</b><div class="big" id="said">.</div></div>
+<div class="card"><b>What actually happened</b><div class="big" id="happened">.</div></div>
+</div>
+<p class="note" id="lesson1">Run it twice: once with the switch on, once off.</p>
+</div>
+<p>Here is the trap 🐯 Both runs end with the agent saying "done". Only one email reached the buyer. Count your agent's success on what landed in the buyer's inbox, never on what the agent reports about itself.</p>
+</section>
+
+<section id="lab2">
+<div class="kicker">Check 2</div>
+<h2>Never send the same email twice</h2>
+<p>The agent sends your proposal follow-up. The email goes out, then the confirmation gets lost on the way back. The agent has no idea it worked. What does it do next?</p>
+<div class="lab">
+<div class="row"><button id="naive">Retry, as if it never happened</button><button id="safe">Write it down, check, then confirm</button></div>
+<div class="grid">
+<div><b style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666">Agent's log</b><div class="log" id="log2"></div></div>
+<div><b style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666">Buyer's inbox</b><div class="log"><div class="inbox" id="inbox2"></div></div></div>
+</div>
+<p class="note" id="lesson2">Try both buttons.</p>
+</div>
+<p>The safe agent writes down "I'm about to send this" first. After a timeout it looks in the sent folder before trying again. Pending, then unknown, then confirmed. One email. The buyer sees a calm sender who leads the conversation, never one who chases 🌴</p>
+</section>
+
+<section id="lab3">
+<div class="kicker">Check 3</div>
+<h2>Works once is not works every time</h2>
+<p>Your agent gets it right most of the time. You need it right on every deal this week. Move the sliders.</p>
+<div class="lab">
+<label>How often the agent gets one run right: <b id="pv">80%</b></label>
+<input type="range" id="p" min="20" max="100" value="80">
+<label>Deals it has to get right in a row: <b id="kv">5</b></label>
+<input type="range" id="k" min="1" max="20" value="5">
+<div class="grid" style="margin-top:12px">
+<div class="card"><b>Right on one try</b><div class="big" id="p1">80%</div></div>
+<div class="card"><b>Right on all of them</b><div class="big" id="pk">33%</div></div>
+</div>
+<p class="note" id="lesson3"></p>
+<div class="row"><button id="selfchk">Agent checks its own work</button><button id="indep">Someone else checks the work</button></div>
+<div class="card" id="grader">Pick who checks.</div>
+</div>
+<p>Two things to keep 🐬 Judge your agent on "right every time", the number that matches your week. And never let it mark its own homework: the check has to sit outside the agent, with examples that must pass and examples that must fail.</p>
+</section>
+
+<section>
+<div class="move">
+<div class="kicker" style="color:#bbb">Your one move this week</div>
+<h2>Pick one agent. Give it all 3 checks.</h2>
+<p>Fresh week, fresh start. You'll hear it in the calm replies.</p>
+<p>A switch for who may send. A note it writes before every send. A check it doesn't control. Do it once and that agent stops being a risk to your deals and starts buying back your evenings 🐯 Most agents out there chase buyers. Yours leads, and buyers notice who leads.</p>
+<p>That's how we run our own sales agents at Strategy Sprints: the agents do the work, and you stay in control of every conversation that matters. It's a Sprintlife thing.</p>
+<div class="cta">
+<a class="p" href="https://www.strategysprints.com">Build it with us in Sprint Club (7 days free)</a>
+<a class="s" href="https://calendly.com/strategysprint/discovery-call">Book a Discovery Call</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">
+Inspired by Giuseppe Paleologo's <a href="https://drive.google.com/file/d/1VWUDfRZXEOIEPHmmdSjMaJPLC_Rf0rAG/view">The Little Book of Agent Engineering</a> and its <a href="https://drive.google.com/drive/folders/1nleVTNrQHoH5qq0ANdM-Ekzn4YEUWgqS">companion code labs</a>. The three ideas here come from his labs on permissions, recovery and evaluation, retold for sales. Read the book, it's free and excellent. Happy hunting. Simon &amp; The Sprinters 🐬⚡️🐆
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let allowed=true;
+$('perm').onclick=()=>{allowed=!allowed;$('perm').classList.toggle('on',allowed);$('permtxt').textContent=allowed?'Agent may send':'Agent may draft only'};
+$('run1').onclick=()=>{
+ $('said').textContent='"Done ✅"';
+ $('happened').textContent=allowed?'Email sent to the buyer':'Blocked. Nothing sent';
+ $('lesson1').textContent=allowed?'Sent and "done" agree this time. Now flip the switch off and run again.':'Same "done", zero emails. An agent that counts "done" would call this run a success.';
+};
+function step(lines,inbox,lesson){$('log2').innerHTML='';$('inbox2').innerHTML='';let i=0;
+ const t=setInterval(()=>{if(i<lines.length){const d=document.createElement('div');d.textContent=lines[i][0];$('log2').appendChild(d);if(lines[i][1]){const m=document.createElement('span');m.className='mail'+(lines[i][1]==2?' dup':'');m.textContent=lines[i][1]==2?'Same email, again':'Your follow-up';$('inbox2').appendChild(m)}i++}else{clearInterval(t);$('lesson2').textContent=lesson}},650)}
+$('naive').onclick=()=>step([['Send follow-up (new attempt #1)',1],['No confirmation. Timeout.',0],['Retry with a fresh attempt #2',2],['Confirmed ✅',0]],0,'Two identical emails. Ping, ping. That second one leaves a bitter taste: to the buyer you look like a bot, or needy. Neither closes deals.');
+$('safe').onclick=()=>step([['Note: about to send follow-up #A17 (pending)',0],['Send follow-up #A17',1],['No confirmation. Status: unknown',0],['Check sent folder for #A17: found',0],['Status: confirmed ✅ No resend.',0]],0,'One email. The note written before the send let the agent check instead of guessing.');
+function calc(){const p=$('p').value/100,k=+$('k').value;$('pv').textContent=Math.round(p*100)+'%';$('kv').textContent=k;$('p1').textContent=Math.round(p*100)+'%';const v=Math.pow(p,k);$('pk').textContent=(v<0.01&&v>0?'<1':Math.round(v*100))+'%';
+ $('lesson3').textContent=`An agent that is right ${Math.round(p*100)}% of the time gets all ${k} right only ${(v*100).toFixed(v<0.1?1:0)}% of the time.`+(Math.round(p*100)==80&&k==5?' Wrong on 1 deal in 5 sounds small. Across a 5-deal week it fails you 2 weeks out of 3.':'');}
+$('p').oninput=calc;$('k').oninput=calc;calc();
+$('selfchk').onclick=()=>{$('grader').innerHTML='<b style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666">Self-check</b>The agent reads its own email and says "looks great". It wrote it, so of course it agrees. Wrong name, old price, a promise you never made: all pass.'};
+$('indep').onclick=()=>{$('grader').innerHTML='<b style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666">Independent check</b>A separate check compares the email with your approved copy and your real price, and it is tested both ways: known-bad emails must be blocked, known-good ones must pass. Now "passed" means something.'};
+</script>
+</body>
+</html>
